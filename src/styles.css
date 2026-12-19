@@ -2,37 +2,25 @@
 @import '@fontsource-variable/sofia-sans-extra-condensed';
 
 :root {
-  --yard: #f9b516;
-  --yard-mark: #f9b516;
+  --deep: #17325c;
+  --sun: #f9b516;
   --ink: #17325c;
   --paper: #f3f6f7;
   --soft: #46597a;
   --line: #c5d0da;
   --sea: #a5d3e6;
-  --sea-line: #8cc2d9;
-  --land: #e9ecdf;
-  --land-edge: #b9c3b4;
   --ground: #dbe3e8;
-  --red: #c42f26;
-  --blue: #1769b5;
-  --green: #0a7a53;
-  --pink: #c9306b;
-  --navy: #17325c;
   --display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
   color-scheme: light;
 }
 :root.night {
-  --yard: #16386b;
+  --deep: #0a1c36;
   --ink: #eef3f8;
   --paper: #0f2747;
   --soft: #b3c4da;
   --line: #34527d;
-  --sea: #1d4d7c;
-  --sea-line: #2c6296;
-  --land: #35506b;
-  --land-edge: #56728c;
+  --sea: #1b4470;
   --ground: #16355f;
-  --navy: #46618a;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }

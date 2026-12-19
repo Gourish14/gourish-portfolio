@@ -2,14 +2,14 @@
 
 A developer portfolio with a 3D opening scene, built with Angular and Three.js.
 
-- `src/app/yard.ts`: the hero scene, where a crane drops containers on stacks that spell GOURISH
+- `src/app/pin-wall.ts`: the hero scene, a wall of pins that rises to spell GOURISH
 - `src/app/app.component.ts`: all the content (skills, experience, education, certifications)
 
 ## Stack
 
 - Angular 22
 - TypeScript
-- Three.js and cannon-es
+- Three.js
 - HTML5 / CSS3
 - GitHub Actions
 - GitHub Pages

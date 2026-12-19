@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, afterNextRender, inject, signal, viewChild } from '@angular/core';
-import type { Yard } from './yard';
+import type { PinWall } from './pin-wall';
 
 interface SkillGroup { title: string; items: string[]; }
 interface Experience { role: string; company: string; period: string; bullets: string[]; }
@@ -14,20 +14,14 @@ interface Certification { name: string; url: string; }
 export class AppComponent implements OnDestroy {
   private readonly zone = inject(NgZone);
   private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
-  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('yard');
-  private readonly doors = viewChild.required<ElementRef<HTMLElement>>('doors');
-  private yard?: Yard;
+  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('wall');
+  private wall?: PinWall;
   private readonly observers: IntersectionObserver[] = [];
 
   readonly night = signal(document.documentElement.classList.contains('night'));
   readonly pastHero = signal(false);
-  readonly yardReady = signal(false);
-  readonly messy = signal(false);
-  readonly doorsOpen = signal(false);
 
   readonly email = 'gourishbhagat01@gmail.com';
-
-  readonly paints = ['red', 'blue', 'green', 'pink', 'navy'];
 
   readonly skills: SkillGroup[] = [
     { title: 'Backend', items: ['Java','Spring Boot','Spring MVC','Spring REST','Spring Security','Hibernate','JPA','Microservices'] },
@@ -62,38 +56,31 @@ export class AppComponent implements OnDestroy {
     afterNextRender(() => {
       const nav = new IntersectionObserver(([e]) => this.pastHero.set(!e.isIntersecting), { rootMargin: '-72px 0px 0px' });
       nav.observe(this.hero().nativeElement);
-      const doors = new IntersectionObserver(([e]) => { if (e.isIntersecting) { this.doorsOpen.set(true); doors.disconnect(); } }, { threshold: 0.55 });
-      doors.observe(this.doors().nativeElement);
-      this.observers.push(nav, doors);
-      void this.openYard();
+      this.observers.push(nav);
+      void this.openWall();
     });
   }
 
-  private async openYard(): Promise<void> {
+  private async openWall(): Promise<void> {
     try {
-      const { Yard } = await import('./yard');
-      this.yard = this.zone.runOutsideAngular(() => new Yard({
+      const { PinWall } = await import('./pin-wall');
+      this.wall = await this.zone.runOutsideAngular(() => PinWall.create({
         canvas: this.canvas().nativeElement,
         host: this.hero().nativeElement,
         night: this.night(),
         reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-        onMessyChange: (messy) => this.zone.run(() => this.messy.set(messy)),
       }));
-      this.yardReady.set(true);
     } catch (error) {
-      console.warn('3D yard unavailable', error); // the page reads fine without it
+      console.warn('3D scene unavailable', error); // the page reads fine without it
     }
   }
-
-  drop(): void { this.yard?.dropAnywhere(); }
-  restack(): void { this.yard?.restack(); }
 
   toggleNight(): void {
     const night = !this.night();
     this.night.set(night);
     document.documentElement.classList.toggle('night', night);
-    this.yard?.setNight(night);
-    try { localStorage.setItem('yard-light', night ? 'night' : 'day'); } catch { /* private browsing */ }
+    this.wall?.setNight(night);
+    try { localStorage.setItem('portfolio-light', night ? 'night' : 'day'); } catch { /* private browsing */ }
   }
 
   go(id: string, event: Event): void {
@@ -103,7 +90,7 @@ export class AppComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.yard?.dispose();
+    this.wall?.dispose();
     this.observers.forEach((o) => o.disconnect());
   }
 }

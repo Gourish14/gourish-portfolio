@@ -17,7 +17,7 @@
 
 <main>
   <section id="top" class="hero" #hero>
-    <canvas #yard aria-hidden="true"></canvas>
+    <canvas #wall aria-hidden="true"></canvas>
     <div class="intro">
       <div>
         <p class="kicker">FULL STACK SOFTWARE DEVELOPER</p>
@@ -29,10 +29,6 @@
         <div class="controls">
           <a href="#experience" (click)="go('experience', $event)">Explore my work</a>
           <a class="plain" href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn</a>
-          @if (yardReady()) {
-            @if (messy()) { <button type="button" class="plain" (click)="restack()">Rebuild my name</button> }
-            @else { <button type="button" class="plain" (click)="drop()">Drop a block</button> }
-          }
         </div>
       </div>
     </div>
@@ -66,9 +62,9 @@
       </article>
     }
     <div class="impact">
-      <div class="red"><strong>50%</strong><span>less deployment downtime</span></div>
-      <div class="blue"><strong>3+</strong><span>years full-stack experience</span></div>
-      <div class="green"><strong>SDLC</strong><span>end-to-end development &amp; delivery</span></div>
+      <div><strong>50%</strong><span>less deployment downtime</span></div>
+      <div><strong>3+</strong><span>years full-stack experience</span></div>
+      <div><strong>SDLC</strong><span>end-to-end development &amp; delivery</span></div>
     </div>
   </section>
 
@@ -78,7 +74,7 @@
       <div class="stacks">
         @for (group of skills; track group.title) {
           <div class="stack">
-            <ul [class]="paints[$index]">@for (item of group.items; track item) { <li>{{ item }}</li> }</ul>
+            <ul>@for (item of group.items; track item) { <li>{{ item }}</li> }</ul>
             <h3>{{ group.title }}</h3>
           </div>
         }
@@ -101,8 +97,7 @@
   </section>
 
   <section id="contact" class="contact">
-    <div class="box" #doors [class.open]="doorsOpen()">
-      <div class="inside">
+    <div class="inside wrap">
         <p class="kicker">05 / LET'S CONNECT</p>
         <h2>Have an idea?<br>Let's build it.</h2>
         <p>Open to interesting engineering problems, full-stack opportunities and conversations around modern software development.</p>
@@ -111,9 +106,6 @@
           <a href="https://github.com/Gourish14" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-      </div>
-      <div class="door left" aria-hidden="true"><i></i><i></i></div>
-      <div class="door right" aria-hidden="true"><i></i><i></i></div>
     </div>
   </section>
 </main>
