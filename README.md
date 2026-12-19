@@ -1,10 +1,9 @@
 # Gourish Bhagat — Angular Portfolio
 
-A developer portfolio set in a 3D container yard, built with Angular and Three.js.
+A developer portfolio with a 3D opening scene, built with Angular and Three.js.
 
 - `src/app/yard.ts`: the hero scene, where a crane drops containers on stacks that spell GOURISH
-- `src/app/zone-map.component.*`: the draggable geofence demo
-- `src/app/app.component.ts`: all the content (work, skills, certificates)
+- `src/app/app.component.ts`: all the content (skills, experience, education, certifications)
 
 ## Stack
 

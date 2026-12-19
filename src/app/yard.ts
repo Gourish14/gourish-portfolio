@@ -407,7 +407,7 @@ export class Yard {
       const wide = Math.max(...seen.map((p) => Math.abs(p.x)));
       if (wide < (narrow ? 0.93 : 0.95) && (high - low) / 2 < room) break;
     }
-    const topGap = narrow ? Math.max(120, height * 0.17) : 72;
+    const topGap = narrow ? 132 : 72;
     const currentTop = ((1 - high) / 2) * height;
     this.camera.setViewOffset(width, height, 0, currentTop - topGap, width, height);
     this.start();

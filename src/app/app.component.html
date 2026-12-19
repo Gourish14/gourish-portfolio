@@ -1,12 +1,13 @@
 <header class="bar" [class.solid]="pastHero()">
-  <a class="name" href="#top" (click)="go('top', $event)">Gourish Bhagat</a>
+  <a class="name" href="#top" (click)="go('top', $event)">Gourish.</a>
   <nav aria-label="Main">
-    <a href="#work" (click)="go('work', $event)">Work</a>
+    <a href="#about" (click)="go('about', $event)">About</a>
+    <a href="#experience" (click)="go('experience', $event)">Experience</a>
     <a href="#skills" (click)="go('skills', $event)">Skills</a>
-    <a href="#learning" (click)="go('learning', $event)">Learning</a>
-    <a href="#contact" (click)="go('contact', $event)">Contact</a>
+    <a href="#credentials" (click)="go('credentials', $event)">Credentials</a>
+    <a class="talk" [href]="'mailto:' + email">Let's Talk</a>
   </nav>
-  <button class="light" type="button" (click)="toggleNight()" [attr.aria-label]="night() ? 'Switch to day' : 'Switch to night'">
+  <button class="light" type="button" (click)="toggleNight()" [attr.aria-label]="night() ? 'Switch to light mode' : 'Switch to dark mode'">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       @if (night()) { <circle cx="12" cy="12" r="5" /><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /> }
       @else { <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /> }
@@ -18,84 +19,97 @@
   <section id="top" class="hero" #hero>
     <canvas #yard aria-hidden="true"></canvas>
     <div class="intro">
-      <h1><span class="sr">Gourish Bhagat. </span>I build software that keeps shipments on the map.</h1>
+      <div>
+        <p class="kicker">FULL STACK SOFTWARE DEVELOPER</p>
+        <h1>Building scalable solutions for a better tomorrow.</h1>
+      </div>
       <div class="aside">
-        <p>Full stack developer with more than three years in Java, Spring Boot, Angular and AWS. I work on shipment data services and the map dashboards that sit on top of them.</p>
-        @if (yardReady()) {
-          <div class="controls">
-            <button type="button" (click)="drop()">Drop a container</button>
-            @if (messy()) { <button type="button" class="plain" (click)="restack()">Restack my name</button> }
-          </div>
-        }
+        <p class="lead">Java · Spring Boot · Angular · AWS · Microservices · AI/LLM</p>
+        <p>I build production-ready web applications across the backend, frontend and cloud — combining clean engineering, scalable architecture, secure APIs and practical Generative AI capabilities.</p>
+        <div class="controls">
+          <a href="#experience" (click)="go('experience', $event)">Explore my work</a>
+          <a class="plain" href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn</a>
+          @if (yardReady()) {
+            @if (messy()) { <button type="button" class="plain" (click)="restack()">Rebuild my name</button> }
+            @else { <button type="button" class="plain" (click)="drop()">Drop a block</button> }
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="work" class="work wrap">
-    <div class="work-head">
-      <h2>Since July 2023 I’ve been a full stack developer at Cozentus Technologies.</h2>
-      <div class="halved">
-        <p class="label">Deployment downtime</p>
-        <div class="run before"><span>Before</span></div>
-        <div class="run after"><span>After, down 50%</span></div>
-        <p>Automated delivery cut it in half. Risk alerts did the same for manual monitoring.</p>
-      </div>
+  <section id="about" class="wrap about">
+    <p class="kicker">01 / ABOUT</p>
+    <div class="head">
+      <h2>Engineering with purpose.</h2>
+      <p>From APIs to pixels to cloud infrastructure, I enjoy owning the complete journey from idea to production — with a focus on reliability, performance, scalability, security and measurable impact.</p>
     </div>
-    <dl class="jobs">
-      @for (job of work; track job.title) { <div><dt>{{ job.title }}</dt><dd>{{ job.text }}</dd></div> }
-    </dl>
+    <div class="strengths">
+      <div class="years"><strong>3+</strong><h3>YEARS EXPERIENCE</h3><p>Building scalable full-stack applications, production features and cloud-ready solutions across backend, frontend and infrastructure. Comfortable working across the complete SDLC from development and testing to deployment and production support.</p></div>
+      <div><h3>Performance</h3><p>Efficient data processing, optimized queries and dynamic filtering for high-volume shipment and asset data, with a focus on responsive applications and reliable delivery.</p></div>
+      <div><h3>Full Stack</h3><p>End-to-end development with Java, Spring Boot, Angular, TypeScript, REST APIs, Hibernate and JPA — connecting robust backend services with practical, responsive interfaces.</p></div>
+      <div><h3>Cloud Native</h3><p>Hands-on AWS experience across compute, storage, messaging, monitoring, security and CI/CD delivery, including EC2, S3, RDS, Lambda, SNS, SQS and CloudWatch.</p></div>
+      <div><h3>Secure APIs</h3><p>JWT authentication, Spring Security and structured service design for secure, maintainable application backends, with attention to authorization, data access and API reliability.</p></div>
+      <div><h3>AI Forward</h3><p>Exploring Generative AI, LLM integration and AI-assisted software development to improve engineering workflows, accelerate delivery and build practical developer solutions.</p></div>
+      <div><h3>Architecture</h3><p>Experience with microservices, RESTful APIs, JPA Specifications and native SQL, translating complex business requirements into maintainable and scalable application components.</p></div>
+      <div><h3>Delivery & Collaboration</h3><p>Agile/Scrum experience across development, code reviews, unit testing, debugging and production releases, collaborating closely within cross-functional engineering teams.</p></div>
+    </div>
   </section>
 
-  <section class="wrap demo">
-    <div class="demo-head">
-      <h2>Try a geofence</h2>
-      <p>This is a small version of the map features I build at work. Move the ship, or pull the corners of the port zone, and watch the alerts.</p>
+  <section id="experience" class="wrap experience">
+    <p class="kicker">02 / EXPERIENCE</p>
+    <h2>Where I've made impact.</h2>
+    @for (job of experience; track job.company) {
+      <article>
+        <div class="job"><h3>{{ job.role }}</h3><p class="company">{{ job.company }}</p><p>{{ job.period }}</p></div>
+        <ul>@for (bullet of job.bullets; track bullet) { <li>{{ bullet }}</li> }</ul>
+      </article>
+    }
+    <div class="impact">
+      <div class="red"><strong>50%</strong><span>less deployment downtime</span></div>
+      <div class="blue"><strong>3+</strong><span>years full-stack experience</span></div>
+      <div class="green"><strong>SDLC</strong><span>end-to-end development &amp; delivery</span></div>
     </div>
-    <app-zone-map />
   </section>
 
   <section id="skills" class="skills">
     <div class="wrap">
-      <h2>What I work with</h2>
+      <div class="title"><p class="kicker">03 / TOOLKIT</p><h2>The stack behind the work.</h2></div>
       <div class="stacks">
-        @for (stack of stacks; track stack.title) {
+        @for (group of skills; track group.title) {
           <div class="stack">
-            <ul [class]="stack.paint">
-              @for (item of stack.items; track item) { <li>{{ item }}</li> }
-            </ul>
-            <h3>{{ stack.title }}</h3>
+            <ul [class]="paints[$index]">@for (item of group.items; track item) { <li>{{ item }}</li> }</ul>
+            <h3>{{ group.title }}</h3>
           </div>
         }
       </div>
     </div>
   </section>
 
-  <section id="learning" class="wrap learning">
-    <div class="degree">
-      <h2>B.Tech in Electronics and Communication</h2>
-      <p>Silicon Institute of Technology, Sambalpur, Odisha</p>
-      <p>2019 to 2023, with a CGPA of 9.13</p>
-    </div>
-    <div>
-      <h2>Certificates</h2>
-      <ul class="certs">
-        @for (cert of certificates; track cert.url) {
-          <li><a [href]="cert.url" target="_blank" rel="noopener"><span>{{ cert.name }}</span><span class="issuer">{{ cert.issuer }}</span></a></li>
+  <section id="credentials" class="wrap credentials">
+    <p class="kicker">04 / CREDENTIALS</p>
+    <h2>Learning never stops.</h2>
+    <div class="cols">
+      <div class="degree"><h3>{{ education.degree }}</h3><p>{{ education.institute }}</p><p>{{ education.period }}</p><p class="score">{{ education.score }}</p></div>
+      <div><h3>Certifications</h3><ul class="certs">
+        @for (cert of certifications; track cert.url) {
+          <li><a [href]="cert.url" target="_blank" rel="noopener">{{ cert.name }}</a></li>
         }
-      </ul>
+        <li class="sql">SQL — <a href="https://www.hackerrank.com/certificates/c97a4824760e" target="_blank" rel="noopener">Basic</a>, <a href="https://www.hackerrank.com/certificates/b6b0392fd1dd" target="_blank" rel="noopener">Intermediate</a> &amp; <a href="https://www.hackerrank.com/certificates/65863bdec608" target="_blank" rel="noopener">Advanced</a> — HackerRank</li>
+      </ul></div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="box" #doors [class.open]="doorsOpen()">
       <div class="inside">
-        <h2>Have something to ship?</h2>
-        <p>I’m open to full stack roles and interesting engineering problems.</p>
+        <p class="kicker">05 / LET'S CONNECT</p>
+        <h2>Have an idea?<br>Let's build it.</h2>
+        <p>Open to interesting engineering problems, full-stack opportunities and conversations around modern software development.</p>
         <a class="mail" [href]="'mailto:' + email">{{ email }}</a>
         <div class="links">
-          <button type="button" (click)="copyEmail()" aria-live="polite">{{ copied() ? 'Email copied' : 'Copy email' }}</button>
-          <a href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/Gourish14" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <div class="door left" aria-hidden="true"><i></i><i></i></div>
@@ -104,4 +118,4 @@
   </section>
 </main>
 
-<footer class="wrap"><p>© 2026 Gourish Bhagat</p><a href="#top" (click)="go('top', $event)">Back to the yard</a></footer>
+<footer class="wrap"><span>© 2026 Gourish Bhagat</span><span>Code · Build · Learn · Grow</span><span>Built with Angular</span></footer>
