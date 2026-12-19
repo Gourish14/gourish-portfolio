@@ -1,118 +1,107 @@
-<div class="page" [class.light-theme]="lightMode">
-  <nav class="nav"><div class="nav-inner">
-    <button class="brand" (click)="scrollTo('home')"><span class="brand-mark">&lt;/&gt;</span><span>Gourish<span class="accent">.</span></span></button>
-    <button class="menu-toggle" (click)="menuOpen=!menuOpen" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-    <div class="nav-links" [class.open]="menuOpen">
-      <button (click)="scrollTo('about')">About</button><button (click)="scrollTo('experience')">Experience</button><button (click)="scrollTo('skills')">Skills</button><button (click)="scrollTo('credentials')">Credentials</button>
-      <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="lightMode ? 'Switch to dark mode' : 'Switch to light mode'"><span>{{lightMode ? '☾' : '☀'}}</span><span>{{lightMode ? 'Dark' : 'Light'}}</span></button>
-      <a class="nav-cta" href="mailto:gourishbhagat01@gmail.com">Let's Talk ↗</a>
+<header class="bar" [class.solid]="pastHero()">
+  <a class="name" href="#top" (click)="go('top', $event)">Gourish Bhagat</a>
+  <nav aria-label="Main">
+    <a href="#work" (click)="go('work', $event)">Work</a>
+    <a href="#skills" (click)="go('skills', $event)">Skills</a>
+    <a href="#learning" (click)="go('learning', $event)">Learning</a>
+    <a href="#contact" (click)="go('contact', $event)">Contact</a>
+  </nav>
+  <button class="light" type="button" (click)="toggleNight()" [attr.aria-label]="night() ? 'Switch to day' : 'Switch to night'">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      @if (night()) { <circle cx="12" cy="12" r="5" /><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /> }
+      @else { <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /> }
+    </svg>
+  </button>
+</header>
+
+<main>
+  <section id="top" class="hero" #hero>
+    <canvas #yard aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1><span class="sr">Gourish Bhagat. </span>I build software that keeps shipments on the map.</h1>
+      <div class="aside">
+        <p>Full stack developer with more than three years in Java, Spring Boot, Angular and AWS. I work on shipment data services and the map dashboards that sit on top of them.</p>
+        @if (yardReady()) {
+          <div class="controls">
+            <button type="button" (click)="drop()">Drop a container</button>
+            @if (messy()) { <button type="button" class="plain" (click)="restack()">Restack my name</button> }
+          </div>
+        }
+      </div>
     </div>
-  </div></nav>
+  </section>
 
-  <main>
-    <section id="home" class="hero section">
-      <div class="hero-grid"></div><div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> FULL STACK SOFTWARE DEVELOPER</div>
-        <h1>Building <span>scalable</span><br>solutions for<br>a better tomorrow.</h1>
-        <p class="hero-lead">Java · Spring Boot · Angular · AWS · Microservices · AI/LLM</p>
-        <p class="hero-text">I build production-ready web applications across the backend, frontend and cloud — combining clean engineering, scalable architecture, secure APIs and practical Generative AI capabilities.</p>
-        <div class="hero-actions"><button class="primary" (click)="scrollTo('experience')">Explore my work ↘</button><a class="secondary" href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <section id="work" class="work wrap">
+    <div class="work-head">
+      <h2>Since July 2023 I’ve been a full stack developer at Cozentus Technologies.</h2>
+      <div class="halved">
+        <p class="label">Deployment downtime</p>
+        <div class="run before"><span>Before</span></div>
+        <div class="run after"><span>After, down 50%</span></div>
+        <p>Automated delivery cut it in half. Risk alerts did the same for manual monitoring.</p>
       </div>
-      <div class="hero-visual" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>gourish.java</span></div><pre><span class="kw">public class</span> <span class="type">Gourish</span> &#123;
-  <span class="kw">private final</span> String role = <span class="str">&quot;Full Stack Developer&quot;</span>;
-  <span class="kw">void</span> <span class="fn">build</span>() &#123;
-    java + springBoot;
-    angular + typescript;
-    aws + microservices;
-    ai + llm;
-  &#125;
-&#125;</pre></div><div class="floating-tag tag-java">JAVA</div><div class="floating-tag tag-aws">AWS</div><div class="floating-tag tag-ai">AI / LLM</div></div>
-      <div class="scroll-hint"><span></span> SCROLL TO EXPLORE</div>
-    </section>
+    </div>
+    <dl class="jobs">
+      @for (job of work; track job.title) { <div><dt>{{ job.title }}</dt><dd>{{ job.text }}</dd></div> }
+    </dl>
+  </section>
 
-    <section id="about" class="section"><div class="section-kicker">01 / ABOUT</div><div class="section-heading"><h2>Engineering with<br><span>purpose.</span></h2><p>From APIs to pixels to cloud infrastructure, I enjoy owning the complete journey from idea to production — with a focus on reliability, performance, scalability, security and measurable impact.</p></div>
-      <div class="about-grid">
-        <div class="about-card featured"><span class="card-number">3+</span><span class="card-label">YEARS EXPERIENCE</span><p>Building scalable full-stack applications, production features and cloud-ready solutions across backend, frontend and infrastructure. Comfortable working across the complete SDLC from development and testing to deployment and production support.</p></div>
-        <div class="about-card"><span class="card-icon">⚡</span><h3>Performance</h3><p>Efficient data processing, optimized queries and dynamic filtering for high-volume shipment and asset data, with a focus on responsive applications and reliable delivery.</p></div>
-        <div class="about-card"><span class="card-icon">◈</span><h3>Full Stack</h3><p>End-to-end development with Java, Spring Boot, Angular, TypeScript, REST APIs, Hibernate and JPA — connecting robust backend services with practical, responsive interfaces.</p></div>
-        <div class="about-card"><span class="card-icon">☁</span><h3>Cloud Native</h3><p>Hands-on AWS experience across compute, storage, messaging, monitoring, security and CI/CD delivery, including EC2, S3, RDS, Lambda, SNS, SQS and CloudWatch.</p></div>
-        <div class="about-card"><span class="card-icon">◉</span><h3>Secure APIs</h3><p>JWT authentication, Spring Security and structured service design for secure, maintainable application backends, with attention to authorization, data access and API reliability.</p></div>
-        <div class="about-card"><span class="card-icon">✦</span><h3>AI Forward</h3><p>Exploring Generative AI, LLM integration and AI-assisted software development to improve engineering workflows, accelerate delivery and build practical developer solutions.</p></div>
-        <div class="about-card"><span class="card-icon">⌁</span><h3>Architecture</h3><p>Experience with microservices, RESTful APIs, JPA Specifications and native SQL, translating complex business requirements into maintainable and scalable application components.</p></div>
-        <div class="about-card"><span class="card-icon">◆</span><h3>Delivery & Collaboration</h3><p>Agile/Scrum experience across development, code reviews, unit testing, debugging and production releases, collaborating closely within cross-functional engineering teams.</p></div>
+  <section class="wrap demo">
+    <div class="demo-head">
+      <h2>Try a geofence</h2>
+      <p>This is a small version of the map features I build at work. Move the ship, or pull the corners of the port zone, and watch the alerts.</p>
+    </div>
+    <app-zone-map />
+  </section>
+
+  <section id="skills" class="skills">
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <div class="stacks">
+        @for (stack of stacks; track stack.title) {
+          <div class="stack">
+            <ul [class]="stack.paint">
+              @for (item of stack.items; track item) { <li>{{ item }}</li> }
+            </ul>
+            <h3>{{ stack.title }}</h3>
+          </div>
+        }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="experience" class="section experience"><div class="section-kicker">02 / EXPERIENCE</div><div class="section-heading"><h2>Where I've<br><span>made impact.</span></h2></div><div class="timeline"><article class="timeline-item" *ngFor="let job of experience"><div class="timeline-marker"></div><div class="timeline-meta"><span>{{job.period}}</span><strong>{{job.company}}</strong></div><div class="timeline-content"><h3>{{job.role}}</h3><ul><li *ngFor="let bullet of job.bullets">{{bullet}}</li></ul></div></article></div><div class="impact-strip"><div><strong>50%</strong><span>less deployment downtime</span></div><div><strong>3+</strong><span>years full-stack experience</span></div><div><strong>SDLC</strong><span>end-to-end development &amp; delivery</span></div></div></section>
+  <section id="learning" class="wrap learning">
+    <div class="degree">
+      <h2>B.Tech in Electronics and Communication</h2>
+      <p>Silicon Institute of Technology, Sambalpur, Odisha</p>
+      <p>2019 to 2023, with a CGPA of 9.13</p>
+    </div>
+    <div>
+      <h2>Certificates</h2>
+      <ul class="certs">
+        @for (cert of certificates; track cert.url) {
+          <li><a [href]="cert.url" target="_blank" rel="noopener"><span>{{ cert.name }}</span><span class="issuer">{{ cert.issuer }}</span></a></li>
+        }
+      </ul>
+    </div>
+  </section>
 
-    <section id="skills" class="section"><div class="section-kicker">03 / TOOLKIT</div><div class="section-heading"><h2>The stack behind<br><span>the work.</span></h2></div><div class="skill-grid"><article class="skill-card" *ngFor="let group of skills"><h3>{{group.title}}</h3><div class="chips"><span *ngFor="let item of group.items">{{item}}</span></div></article></div></section>
+  <section id="contact" class="contact">
+    <div class="box" #doors [class.open]="doorsOpen()">
+      <div class="inside">
+        <h2>Have something to ship?</h2>
+        <p>I’m open to full stack roles and interesting engineering problems.</p>
+        <a class="mail" [href]="'mailto:' + email">{{ email }}</a>
+        <div class="links">
+          <button type="button" (click)="copyEmail()" aria-live="polite">{{ copied() ? 'Email copied' : 'Copy email' }}</button>
+          <a href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Gourish14" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="door left" aria-hidden="true"><i></i><i></i></div>
+      <div class="door right" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </section>
+</main>
 
-    <section id="credentials" class="section credentials"><div class="section-kicker">04 / CREDENTIALS</div><div class="section-heading"><h2>Learning never<br><span>stops.</span></h2></div><div class="credentials-grid"><div><div class="education"><div class="edu-dot"></div><div><span>{{education.period}}</span><h3>{{education.degree}}</h3><p>{{education.institute}}</p><b>{{education.score}}</b></div></div></div><div><h3 class="subheading">Certifications</h3><ul class="cert-list"><li *ngFor="let cert of certifications"><span class="cert-arrow">↗</span><a class="cert-link" [href]="cert.url" target="_blank" rel="noopener">{{cert.name}}</a></li><li><span class="cert-arrow">↗</span><span class="sql-cert">SQL — <a class="cert-link" href="https://www.hackerrank.com/certificates/c97a4824760e" target="_blank" rel="noopener">Basic</a>, <a class="cert-link" href="https://www.hackerrank.com/certificates/b6b0392fd1dd" target="_blank" rel="noopener">Intermediate</a> &amp; <a class="cert-link" href="https://www.hackerrank.com/certificates/65863bdec608" target="_blank" rel="noopener">Advanced</a> — HackerRank</span></li></ul></div></div></section>
-
-    <section class="section contact"><div class="contact-panel"><div class="section-kicker">05 / LET'S CONNECT</div><h2>Have an idea?<br><span>Let's build it.</span></h2><p>Open to interesting engineering problems, full-stack opportunities and conversations around modern software development.</p><a class="primary large" href="mailto:gourishbhagat01@gmail.com">gourishbhagat01@gmail.com ↗</a><div class="contact-links"><a href="https://github.com/Gourish14" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/gourish-bhagat-4725061a9/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></section>
-  </main>
-  <footer><span>© 2026 Gourish Bhagat</span><span>Code · Build · Learn · Grow</span><span>Built with Angular</span></footer>
-
-  <style>
-    @media (min-width: 901px) {
-      .page .timeline:before { left: 300px !important; }
-      .page .timeline-item { display:grid!important; grid-template-columns:230px 20px minmax(0,1fr)!important; column-gap:40px!important; align-items:start!important; }
-      .page .timeline-meta { grid-column:1!important; grid-row:1!important; width:230px!important; min-width:230px!important; display:flex!important; flex-direction:column!important; align-items:flex-start!important; text-align:left!important; gap:8px!important; padding:0!important; margin:0!important; }
-      .page .timeline-meta span { display:block!important; white-space:nowrap!important; font:600 13px/1.5 'JetBrains Mono',monospace!important; color:var(--muted-2)!important; }
-      .page .timeline-meta strong { display:block!important; width:100%!important; max-width:230px!important; color:var(--heading)!important; font:700 15px/1.45 'Inter','Segoe UI',Arial,sans-serif!important; text-align:left!important; }
-      .page .timeline-marker { grid-column:2!important; grid-row:1!important; margin:4px auto!important; }
-      .page .timeline-content { grid-column:3!important; grid-row:1!important; min-width:0!important; padding-left:0!important; margin-left:0!important; }
-      .page .timeline-content h3 { margin-top:0!important; }
-    }
-    .page .cert-list .cert-arrow { color:var(--accent); flex:none; }
-    .page .cert-list .cert-link { display:inline-block; color:var(--muted); cursor:pointer; transition:color .2s ease,transform .2s ease; text-decoration:none; }
-    .page .cert-list .cert-link:hover,.page .cert-list .cert-link:focus-visible { color:var(--accent); transform:translateY(-3px); outline:none; }
-    .page .cert-list .sql-cert { color:var(--muted)!important; }
-    .page .cert-list .sql-cert .cert-link { color:var(--muted)!important; }
-    .page .cert-list .sql-cert .cert-link:hover,.page .cert-list .sql-cert .cert-link:focus-visible { color:var(--accent)!important; transform:translateY(-3px); }
-    .page .subheading { font-size:22px !important; }
-
-    /* Softer, premium light theme — warm-cool surfaces instead of plain white. */
-    .page.light-theme {
-      --accent:#0b7f9f;
-      --bg:#eaf1f5;
-      --surface:#f6f9fb;
-      --surface-2:#edf4f7;
-      --surface-3:#e3edf2;
-      --text:#263b49;
-      --heading:#102735;
-      --muted:#536b79;
-      --muted-2:#617987;
-      --border:#c9d8df;
-      --border-strong:#aebfc9;
-      --nav-bg:rgba(234,241,245,.88);
-      --shadow:rgba(31,62,77,.16);
-      background:
-        radial-gradient(circle at 88% 8%,rgba(11,127,159,.12),transparent 25rem),
-        radial-gradient(circle at 8% 42%,rgba(74,107,133,.08),transparent 28rem),
-        linear-gradient(180deg,#edf4f7 0%,#e8f0f4 48%,#eef3f6 100%);
-    }
-    .page.light-theme .hero-grid {
-      opacity:.42;
-      background-image:linear-gradient(rgba(38,76,94,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(38,76,94,.075) 1px,transparent 1px);
-    }
-    .page.light-theme .about-card,
-    .page.light-theme .skill-card,
-    .page.light-theme .impact-strip div {
-      background:linear-gradient(145deg,#f8fbfc,#eaf2f5);
-      box-shadow:0 10px 28px rgba(31,62,77,.045);
-    }
-    .page.light-theme .about-card.featured {
-      background:linear-gradient(145deg,rgba(11,127,159,.12),#f3f8fa);
-    }
-    .page.light-theme .code-window,
-    .page.light-theme .floating-tag {
-      box-shadow:0 25px 60px rgba(31,62,77,.13);
-    }
-    .page.light-theme .primary { color:#f5fbfd; }
-    .page.light-theme .secondary { background:rgba(246,249,251,.5); }
-    .page.light-theme .contact-panel {
-      background:radial-gradient(circle at 90% 20%,rgba(11,127,159,.14),transparent 38%),linear-gradient(145deg,#eef5f7,#e2edf2);
-    }
-  </style>
-</div>
+<footer class="wrap"><p>© 2026 Gourish Bhagat</p><a href="#top" (click)="go('top', $event)">Back to the yard</a></footer>

@@ -1,0 +1,50 @@
+<div class="frame">
+  <svg #map viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="group"
+       aria-label="Map with a ship and a port zone"
+       (pointermove)="move($event)" (pointerup)="release()" (pointercancel)="release()">
+    <rect class="sea" x="-200" y="-200" width="1200" height="920" />
+    <g class="depth">
+      <path d="M-200 60C60 150 170 40 300 90S470 250 420 350 250 470 260 720" />
+      <path d="M-200 150C40 230 150 140 250 180S360 290 320 380 160 500 170 720" />
+      <path d="M-200 250C20 310 110 240 180 280S240 350 220 410 70 520 80 720" />
+    </g>
+    <path class="land" d="M380-200C400-60 420 30 500 60L590 50 625 110 700 120 712 200 675 250 690 330 640 400 655 470 600 520 620 720H1000V-200Z" />
+    <path class="land" d="M60 60C110 30 170 50 175 95S120 160 75 140 20 85 60 60Z" />
+    <g class="berths"><path d="M712 168 605 190M704 208 612 228M682 300 600 290M660 372 585 350" /></g>
+    <g class="roads"><path d="M712 168C800 150 840 200 1000 170M690 330C780 340 820 300 1000 330" /></g>
+
+    <polygon class="zone" [class.active]="inside()" [attr.points]="zonePath()" />
+    <polyline class="trail" [attr.points]="trailPath()" />
+
+    @for (corner of corners(); track $index) {
+      <g class="corner" tabindex="0" role="button" [attr.aria-label]="'Zone corner ' + ($index + 1) + '. Use the arrow keys to move it.'"
+         [attr.transform]="'translate(' + corner.x + ' ' + corner.y + ')'"
+         (pointerdown)="grab($index, $event)" (keydown)="nudge($index, $event)">
+        <circle class="hit" r="26" /><rect x="-8" y="-8" width="16" height="16" />
+      </g>
+    }
+    <g class="ship" tabindex="0" role="button" aria-label="Ship. Use the arrow keys to move it."
+       [attr.transform]="'translate(' + ship().x + ' ' + ship().y + ')'"
+       (pointerdown)="grab('ship', $event)" (keydown)="nudge('ship', $event)">
+      <circle class="hit" r="44" />
+      <g [attr.transform]="'rotate(' + heading() + ')'">
+        <path class="hull" d="M0-40C13-27 15-14 15-2V32Q15 37 10 37H-10Q-15 37-15 32V-2C-15-14-13-27 0-40Z" />
+        <path class="a" d="M-10-12H-1V0H-10ZM1 2H10V14H1Z" /><path class="b" d="M1-12H10V0H1ZM-10 2H-1V14H-10Z" />
+        <path class="c" d="M-10 19H10V30H-10Z" />
+      </g>
+    </g>
+  </svg>
+
+  <div class="log" aria-live="polite">
+    <p class="state">{{ inside() ? 'Ship is in the port zone' : 'Ship is at sea' }}</p>
+    @if (log().length) {
+      <ol>
+        @for (entry of log(); track entry.id) {
+          <li [class.in]="entry.inside"><span>{{ entry.inside ? 'Entered the zone' : 'Left the zone' }}</span><time>{{ entry.time }}</time></li>
+        }
+      </ol>
+    } @else {
+      <p class="hint">Drag the ship across the line to set off an alert.</p>
+    }
+  </div>
+</div>

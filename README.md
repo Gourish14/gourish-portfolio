@@ -1,11 +1,16 @@
 # Gourish Bhagat — Angular Portfolio
 
-A modern, responsive developer portfolio built with Angular.
+A developer portfolio set in a 3D container yard, built with Angular and Three.js.
+
+- `src/app/yard.ts`: the hero scene, where a crane drops containers on stacks that spell GOURISH
+- `src/app/zone-map.component.*`: the draggable geofence demo
+- `src/app/app.component.ts`: all the content (work, skills, certificates)
 
 ## Stack
 
 - Angular 22
 - TypeScript
+- Three.js and cannon-es
 - HTML5 / CSS3
 - GitHub Actions
 - GitHub Pages

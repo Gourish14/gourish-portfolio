@@ -1,7 +1,48 @@
-html,body{margin:0;padding:0;background:#050b14}body{min-width:320px}::selection{background:#55d6ff;color:#04101a}
+@import '@fontsource-variable/sofia-sans';
+@import '@fontsource-variable/sofia-sans-extra-condensed';
 
-/* About cards: four equal columns on desktop, then stack responsively. */
-html body .page .about-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-html body .page .about-card.featured{grid-row:auto}
-@media(max-width:900px){html body .page .about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){html body .page .about-grid{grid-template-columns:1fr}}
+:root {
+  --yard: #f9b516;
+  --ink: #17325c;
+  --paper: #f3f6f7;
+  --soft: #46597a;
+  --line: #c5d0da;
+  --sea: #a5d3e6;
+  --sea-line: #8cc2d9;
+  --land: #e9ecdf;
+  --land-edge: #b9c3b4;
+  --ground: #dbe3e8;
+  --red: #c42f26;
+  --blue: #1769b5;
+  --green: #0a7a53;
+  --pink: #c9306b;
+  --navy: #17325c;
+  --display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  color-scheme: light;
+}
+:root.night {
+  --yard: #16386b;
+  --ink: #eef3f8;
+  --paper: #0f2747;
+  --soft: #b3c4da;
+  --line: #34527d;
+  --sea: #1d4d7c;
+  --sea-line: #2c6296;
+  --land: #35506b;
+  --land-edge: #56728c;
+  --ground: #16355f;
+  --navy: #46618a;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-width: 320px; overflow-x: hidden;
+  background: var(--paper); color: var(--ink);
+  font: 400 1.1875rem/1.55 'Sofia Sans Variable', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #f9b516; color: #17325c; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
