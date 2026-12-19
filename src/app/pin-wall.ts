@@ -38,6 +38,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 pinColor;
   uniform vec3 letterColor;
   uniform vec3 heatColor;
+  uniform float day;
   varying vec3 vView;
   varying vec4 vState;
   varying float vDrop;
@@ -48,9 +49,11 @@ const fragmentShader = /* glsl */ `
     float shine = pow(max(dot(normal, normalize(light + vec3(0.0, 0.0, 1.0))), 0.0), 24.0);
     vec3 paint = mix(pinColor, letterColor, vState.y);
     paint = mix(paint, heatColor, smoothstep(0.12, 0.42, vState.z));
-    vec3 color = paint * (0.34 + 0.8 * diffuse) + shine * 0.12;
-    color *= mix(0.42, 1.0, vState.w);
-    color = mix(ground * 0.55, color, exp(-max(vDrop - 0.3, 0.0) * 0.42));
+    float field = day * (1.0 - vState.y); // keeps the yellow wall bright by day
+    vec3 color = paint * mix(0.34 + 0.8 * diffuse, 0.7 + 0.42 * diffuse, field) + shine * 0.12;
+    color *= mix(mix(0.42, 0.62, field), 1.0, vState.w);
+    vec3 low = mix(ground * mix(0.55, 0.74, day), paint * 0.3, day * vState.y);
+    color = mix(low, color, exp(-max(vDrop - 0.3, 0.0) * 0.42));
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
   }
@@ -69,6 +72,7 @@ export class PinWall {
       pinColor: { value: new THREE.Color() },
       letterColor: { value: new THREE.Color() },
       heatColor: { value: new THREE.Color('#f9b516') },
+      day: { value: 1 },
     },
   });
   private mesh?: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
@@ -136,9 +140,11 @@ export class PinWall {
 
   setNight(night: boolean): void {
     const set = (name: string, color: string) => (this.material.uniforms[name].value as THREE.Color).set(color);
-    set('ground', night ? '#0a1c36' : '#17325c');
-    set('pinColor', night ? '#1f4275' : '#2f5c9e');
-    set('letterColor', '#ffffff');
+    this.material.uniforms['day'].value = night ? 0 : 1;
+    set('ground', night ? '#16386b' : '#f9b516');
+    set('pinColor', night ? '#2f5c9e' : '#ffc02e');
+    set('letterColor', night ? '#ffffff' : '#234a86');
+    set('heatColor', night ? '#f9b516' : '#ffffff');
   }
 
   dispose(): void {
@@ -254,7 +260,7 @@ export class PinWall {
       for (let c = 0; c < cols; c++) {
         let sum = 0;
         for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) sum += pixels[((r * k + y) * canvas.width + c * k + x) * 4 + 3];
-        out[r * cols + c] = THREE.MathUtils.smoothstep(sum / (k * k * 255), 0.3, 0.7);
+        out[r * cols + c] = THREE.MathUtils.smoothstep(sum / (k * k * 255), 0.48, 0.52);
       }
     return out;
   }
@@ -353,7 +359,7 @@ export class PinWall {
         // Light comes from the top left, so taller pins there cast a shadow.
         let cover = 0;
         for (let s = 1; s <= 4 && r - s >= 0 && c - s >= 0; s++) cover = Math.max(cover, height[i - s * cols - s] - h - s * 0.95);
-        const risen = Math.min(1, Math.max(0, h / LETTER_HEIGHT));
+        const risen = Math.min(1, Math.max(0, h / (LETTER_HEIGHT * 0.6)));
         const o = i * 4;
         out[o] = h;
         out[o + 1] = letters[i] * risen;

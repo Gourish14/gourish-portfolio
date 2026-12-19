@@ -14,14 +14,18 @@ interface Certification { name: string; url: string; }
 export class AppComponent implements OnDestroy {
   private readonly zone = inject(NgZone);
   private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
-  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('wall');
+  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('yard');
+  private readonly doors = viewChild.required<ElementRef<HTMLElement>>('doors');
   private wall?: PinWall;
   private readonly observers: IntersectionObserver[] = [];
 
   readonly night = signal(document.documentElement.classList.contains('night'));
   readonly pastHero = signal(false);
+  readonly doorsOpen = signal(false);
 
   readonly email = 'gourishbhagat01@gmail.com';
+
+  readonly paints = ['red', 'blue', 'green', 'pink', 'navy'];
 
   readonly skills: SkillGroup[] = [
     { title: 'Backend', items: ['Java','Spring Boot','Spring MVC','Spring REST','Spring Security','Hibernate','JPA','Microservices'] },
@@ -56,7 +60,9 @@ export class AppComponent implements OnDestroy {
     afterNextRender(() => {
       const nav = new IntersectionObserver(([e]) => this.pastHero.set(!e.isIntersecting), { rootMargin: '-72px 0px 0px' });
       nav.observe(this.hero().nativeElement);
-      this.observers.push(nav);
+      const doors = new IntersectionObserver(([e]) => { if (e.isIntersecting) { this.doorsOpen.set(true); doors.disconnect(); } }, { threshold: 0.55 });
+      doors.observe(this.doors().nativeElement);
+      this.observers.push(nav, doors);
       void this.openWall();
     });
   }
@@ -80,7 +86,7 @@ export class AppComponent implements OnDestroy {
     this.night.set(night);
     document.documentElement.classList.toggle('night', night);
     this.wall?.setNight(night);
-    try { localStorage.setItem('portfolio-light', night ? 'night' : 'day'); } catch { /* private browsing */ }
+    try { localStorage.setItem('yard-light', night ? 'night' : 'day'); } catch { /* private browsing */ }
   }
 
   go(id: string, event: Event): void {
